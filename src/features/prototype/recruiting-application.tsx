@@ -1,3 +1,5 @@
+import { useSearchParams } from "react-router";
+import { AssistantCasePanel } from "./assistant";
 import { useLayoutEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -7,6 +9,12 @@ import { usePrototype } from "./store";
 
 export function RecruitingApplication({ application }: { application: Application }) {
   const { state, run } = usePrototype();
+  const [params] = useSearchParams();
+  const rawReturn = params.get("return") ?? "";
+  const backTo =
+    rawReturn === "/app/kandydaci" || rawReturn.startsWith("/app/kandydaci?")
+      ? rawReturn
+      : "/app/kandydaci";
   const [note, setNote] = useState("");
   const [announcement, setAnnouncement] = useState("");
   const statusRef = useRef<HTMLSpanElement>(null);
@@ -25,6 +33,8 @@ export function RecruitingApplication({ application }: { application: Applicatio
     <>
       <ApplicationRecord
         application={application}
+        backTo={backTo}
+        beforeMaterials={<AssistantCasePanel key={application.id} application={application} />}
         companyName={company?.name ?? ""}
         audience="employer"
         history={application.events}

@@ -20,11 +20,13 @@ export function ResponsivePanel({
   description,
   children,
   resultCount,
+  resultLabel = "ofert",
 }: {
   title: string;
   description: string;
   children: ReactNode;
   resultCount: number;
+  resultLabel?: string;
 }) {
   const mobile = useSyncExternalStore(
     subscribe,
@@ -51,7 +53,9 @@ export function ResponsivePanel({
         <DialogDescription className="pp-filter-help">{description}</DialogDescription>
         <div className="pp-filter-scroll">{children}</div>
         <div className="pp-filter-dialog-footer">
-          <DialogClose render={<Button />}>Pokaż {resultCount} ofert</DialogClose>
+          <DialogClose render={<Button />}>
+            Pokaż {resultCount} {resultLabel}
+          </DialogClose>
         </div>
       </DialogContent>
     </Dialog>

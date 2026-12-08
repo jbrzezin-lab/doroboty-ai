@@ -1,3 +1,9 @@
+import {
+  assistantRulesSchema,
+  assistantContactSchema,
+  assistantTransition,
+  type AssistantAction,
+} from "./assistant-model";
 import { z } from "zod";
 import marketplace from "./data/marketplace.json" with { type: "json" };
 import people from "./data/people.json" with { type: "json" };
@@ -138,6 +144,9 @@ export const stateSchema = z
     jobs: z.array(jobSchema).min(1).max(1000),
     people: z.array(personSchema).min(1).max(100),
     applications: z.array(applicationSchema).max(2000),
+    assistantRules: z.array(assistantRulesSchema).max(1000).default([]),
+    assistantContacts: z.array(assistantContactSchema).max(2000).default([]),
+    assistantNow: z.iso.datetime().nullable().default(null),
     saved: z.array(z.object({ candidateId: id, jobId: id })).max(5000),
     drafts: z.array(draftSchema).max(1000),
   })
@@ -160,6 +169,21 @@ export const stateSchema = z
       if (p.role === "employer" && (!p.companyId || !companyIds.has(p.companyId)))
         problem("Unknown employer company");
     for (const j of s.jobs) if (!companyIds.has(j.companyId)) problem("Unknown job company");
+    if (
+      new Set(s.assistantRules.map((r) => r.jobId)).size !== s.assistantRules.length ||
+      new Set(s.assistantContacts.map((c) => c.applicationId)).size !== s.assistantContacts.length
+    )
+      problem("Duplicate assistant reference");
+    for (const rule of s.assistantRules)
+      if (!jobs.has(rule.jobId)) problem("Unknown assistant job");
+    for (const contact of s.assistantContacts) {
+      const app = s.applications.find((a) => a.id === contact.applicationId);
+      const rule = app && s.assistantRules.find((r) => r.jobId === app.jobId);
+      if (!rule || contact.rulesRevision > rule.revision)
+        problem("Invalid assistant contact reference");
+      if (contact.status !== "decision" && (contact.raisedAt !== null || contact.dueAt !== null))
+        problem("Closed assistant decision retains a deadline");
+    }
     const keys = new Set<string>();
     for (const a of s.applications) {
       const key = `${a.candidateId}:${a.jobId}`;
@@ -198,6 +222,7 @@ export type State = z.infer<typeof stateSchema>;
 export type Person = State["people"][number];
 export type Application = State["applications"][number];
 export type Action =
+  | AssistantAction
   | { type: "select_person"; id: string | null }
   | { type: "profile"; value: z.infer<typeof profileSchema> }
   | { type: "toggle_saved"; jobId: string }
@@ -274,7 +299,14 @@ export function transition(
     if (person?.role !== "employer") return fail("Wybierz profil pracodawcy.");
     return person;
   };
-  if (action.type === "select_person") {
+  if (
+    action.type === "assistant_rules" ||
+    action.type === "assistant_demo" ||
+    action.type === "assistant_resolve" ||
+    action.type === "assistant_clock"
+  ) {
+    assistantTransition(s, action, now);
+  } else if (action.type === "select_person") {
     if (action.id !== null && !s.people.some((x) => x.id === action.id))
       fail("Nie znaleziono osoby.");
     s.activePersonId = action.id;
@@ -334,6 +366,20 @@ export function transition(
         fail("Ta zmiana etapu nie jest dostępna.");
     }
     application.stage = stage;
+    if (["rejected", "withdrawn", "hired"].includes(stage)) {
+      const contact = s.assistantContacts.find((c) => c.applicationId === application.id);
+      if (contact) {
+        contact.status = "closed";
+        contact.reason = "Obsługa zakończona po zmianie etapu aplikacji";
+        contact.raisedAt = null;
+        contact.dueAt = null;
+        if (contact.history.length < 50)
+          contact.history.push({
+            at: now,
+            note: "Zakończono obsługę asystenta; zachowano historię kontaktu.",
+          });
+      }
+    }
     application.events.push({ stage, at: now, note: action.type === "stage" ? action.note : "" });
   } else if (action.type === "publish") {
     const p = employer();

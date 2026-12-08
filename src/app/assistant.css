@@ -1,0 +1,219 @@
+/* Employer work queue: host composition of existing Poster People primitives. */
+.assistant-section {
+  padding: 26px;
+  margin: 28px 0;
+  border: 1px solid var(--gui-text);
+  border-radius: 24px;
+  background: white;
+  min-width: 0;
+}
+.assistant-section h2 {
+  font-size: 30px;
+  line-height: 1.2;
+  margin: 16px 0;
+}
+.assistant-section h3 {
+  font-size: 23px;
+  line-height: 1.25;
+  margin: 20px 0 12px;
+}
+.assistant-section p {
+  margin: 12px 0;
+}
+.assistant-section blockquote {
+  border-left: 3px solid var(--gui-text);
+  background: var(--gui-surface-muted);
+  padding: 16px;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+.assistant-form {
+  display: grid;
+  gap: 18px;
+  max-width: 850px;
+}
+.assistant-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  line-height: 1.5;
+}
+.assistant-check > [data-slot] {
+  flex-shrink: 0;
+}
+.assistant-demo {
+  border-top: 1px solid var(--gui-text);
+  padding-top: 18px;
+}
+.assistant-filters,
+.assistant-actions,
+.assistant-summary,
+.assistant-clock {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin: 22px 0;
+}
+.assistant-filters [aria-pressed="true"] {
+  background: var(--gui-text);
+  color: white;
+}
+.assistant-toolbar {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 20px;
+  align-items: end;
+  margin: 26px 0;
+}
+.assistant-toolbar > *,
+.assistant-toolbar .field {
+  min-width: 0;
+}
+.assistant-toolbar form {
+  display: flex;
+  gap: 8px;
+  align-items: end;
+}
+.assistant-toolbar form .field {
+  flex: 1;
+}
+.assistant-summary {
+  justify-content: space-between;
+}
+.assistant-list {
+  display: grid;
+  gap: 18px;
+}
+.assistant-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(190px, 0.8fr) auto;
+  gap: 24px;
+  align-items: center;
+  padding: 24px;
+  border: 1px solid var(--gui-text);
+  border-radius: 18px;
+  background: white;
+}
+.assistant-row > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.assistant-row h2 {
+  font-size: 28px;
+  line-height: 1.2;
+  margin: 12px 0;
+}
+.assistant-row p {
+  margin: 8px 0;
+}
+.assistant-label {
+  display: inline-block;
+  padding: 5px 10px;
+  background: var(--gui-surface-muted);
+  border-radius: 10px;
+  font-size: 13px;
+}
+.assistant-dates,
+.assistant-meta {
+  font-size: 13px;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+}
+.assistant-row.is-overdue {
+  border-left: 5px solid var(--gui-danger-text-accessible, #a22626);
+}
+.assistant-late {
+  color: var(--gui-danger-text-accessible, #a22626);
+  font-weight: 600;
+}
+.assistant-delay {
+  border: 1px solid var(--gui-text);
+  border-left: 5px solid var(--gui-danger-text-accessible, #a22626);
+  border-radius: 18px;
+  padding: 20px;
+  background: white;
+}
+.assistant-clock {
+  font-size: 13px;
+  color: var(--gui-text-muted-accessible);
+}
+.assistant-case-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px;
+}
+.assistant-uncertainty {
+  padding: 14px;
+  border: 1px solid var(--gui-text);
+  border-radius: 10px;
+  background: var(--gui-surface-muted);
+}
+.assistant-section details {
+  margin-top: 22px;
+}
+.assistant-section summary {
+  cursor: pointer;
+  padding: 12px 0;
+}
+@media (max-width: 1100px) {
+  .assistant-toolbar {
+    grid-template-columns: 1fr 1fr;
+  }
+  .assistant-toolbar form {
+    grid-column: 1 / -1;
+  }
+  .assistant-row {
+    grid-template-columns: minmax(0, 1fr) minmax(190px, 1fr);
+  }
+  .assistant-row > a {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+@media (max-width: 700px) {
+  .assistant-toolbar,
+  .assistant-case-grid,
+  .assistant-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .assistant-toolbar form {
+    grid-column: auto;
+    flex-wrap: wrap;
+  }
+  .assistant-toolbar form .field {
+    flex-basis: 100%;
+  }
+  .assistant-section,
+  .assistant-row {
+    padding: 18px;
+  }
+  .assistant-section h2 {
+    font-size: 26px;
+  }
+  .assistant-filters {
+    gap: 8px;
+  }
+  .assistant-row > a {
+    grid-column: auto;
+  }
+}
+
+.assistant-facets {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+  grid-column: span 2;
+}
+@media (max-width: 850px) {
+  .assistant-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .assistant-toolbar form {
+    width: 100%;
+  }
+  .assistant-facets {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

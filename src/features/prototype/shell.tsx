@@ -124,7 +124,7 @@ export function Shell() {
       </a>
       {workspace ? (
         <div className="app-frame">
-          <div className="mobile-header">
+          <nav className="mobile-header" aria-label="Nawigacja mobilna">
             <Link to="/" className="brand">
               <BrandMark />
               DoRoboty.ai
@@ -139,7 +139,7 @@ export function Shell() {
             >
               {menuAt === pathname ? <X /> : <Menu />}
             </Button>
-          </div>
+          </nav>
           <aside
             className={`sidebar ${menuAt === pathname ? "sidebar-open" : ""}`}
             onKeyDown={(e) => {
@@ -187,7 +187,7 @@ export function Shell() {
             </nav>
           </aside>
           <div className="workspace">
-            <div className="topbar">
+            <header className="topbar" aria-label="Kontekst konta">
               <span>
                 {person.role === "candidate"
                   ? "Strefa kandydata"
@@ -196,7 +196,7 @@ export function Shell() {
                     : "Case study"}
               </span>
               <Link to="/auth/sign-in">{person.name}</Link>
-            </div>
+            </header>
             <main id="main" ref={main} tabIndex={-1} className="main-content outline-none">
               {content}
             </main>

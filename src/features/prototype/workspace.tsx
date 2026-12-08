@@ -1,3 +1,4 @@
+import { AssistantQueue } from "./assistant";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from "react-router";
 import { CheckCircle2, FileText } from "lucide-react";
@@ -422,6 +423,7 @@ export function ApplicationsPage({ employer = false }: { employer?: boolean }) {
         .toLocaleLowerCase("pl")
         .includes(query.toLocaleLowerCase("pl")),
   );
+  if (employer) return <AssistantQueue />;
   return (
     <>
       <PageTitle>{employer ? "Kandydaci" : "Moje aplikacje"}</PageTitle>

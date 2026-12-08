@@ -15,6 +15,8 @@ const dateFormat = new Intl.DateTimeFormat("pl-PL", {
 /** Role controllers authorize the record and project the history before rendering. */
 export function ApplicationRecord({
   application,
+  beforeMaterials,
+  backTo,
   companyName,
   audience,
   history,
@@ -24,8 +26,18 @@ export function ApplicationRecord({
 }: {
   application: Pick<
     Application,
-    "candidateId" | "candidateName" | "jobTitle" | "stage" | "answer" | "cv" | "score" | "summary"
+    | "id"
+    | "candidateId"
+    | "candidateName"
+    | "jobTitle"
+    | "stage"
+    | "answer"
+    | "cv"
+    | "score"
+    | "summary"
   >;
+  beforeMaterials?: ReactNode;
+  backTo?: string;
   companyName: string;
   audience: "candidate" | "employer";
   history: RecordEvent[];
@@ -41,7 +53,7 @@ export function ApplicationRecord({
     <article className="recruiting-record">
       <header className="recruiting-header">
         <nav aria-label="Ścieżka nawigacji" className="record-breadcrumb">
-          <BackLink to={candidate ? "/app/aplikacje" : "/app/kandydaci"}>
+          <BackLink to={backTo ?? (candidate ? "/app/aplikacje" : "/app/kandydaci")}>
             {candidate ? "Moje aplikacje" : "Kandydaci"}
           </BackLink>
           <span aria-hidden="true">/</span>
@@ -55,7 +67,11 @@ export function ApplicationRecord({
           <span className="record-stage" tabIndex={-1} ref={statusRef}>
             {stageLabels[application.stage]}
           </span>
-          <MatchScore score={application.score} />
+          {application.id.startsWith("assistant-") ? (
+            <span>Przykład bez oceny AI</span>
+          ) : (
+            <MatchScore score={application.score} />
+          )}
           {submitted && (
             <span>
               Złożona:{" "}
@@ -64,6 +80,7 @@ export function ApplicationRecord({
           )}
         </div>
       </header>
+      {beforeMaterials}
       <div className="recruiting-layout">
         <RecordSheet
           label={candidate ? "Twoja wysłana aplikacja" : "Materiały kandydata"}

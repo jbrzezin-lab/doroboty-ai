@@ -140,6 +140,7 @@ test("published job → saved offer/draft → submitted application → employer
   await expect(page.getByText("Match Score: 84%", { exact: true })).toBeVisible();
   await choose(page, "Karolina Wiśniewska");
   await page.getByRole("link", { name: "Kandydaci", exact: true }).click();
+  await page.getByRole("button", { name: "Wszystkie", exact: true }).click();
   await page.getByRole("link", { name: "Anna Kowalska", exact: true }).click();
   await page
     .getByLabel("Notatka rekrutacyjna (widoczna pracodawcy)")

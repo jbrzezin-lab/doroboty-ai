@@ -1,3 +1,4 @@
+import { AssistantRules } from "./assistant";
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -269,6 +270,7 @@ export function EmployerJobEditor() {
           Opublikuj ofertę
         </Button>
       </form>
+      {existing && <AssistantRules key={existing.id} jobId={existing.id} />}
     </>
   );
 }

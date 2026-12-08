@@ -88,3 +88,20 @@ Stable IDs are retained, including explicit removed entries. The legacy duplicat
 ## Current implementation limits
 
 No real login, email, binary upload, production CVs, provider AI, confidential roles, backend, collaboration across devices, cloud analytics or live experiment measurement. A static URL shares code, not local state; exported JSON contains the entire scenario. Human testing, publishing, CI results and course approval must be verified separately.
+
+## Recruiting assistant extension (local simulation)
+
+| ID      | Status    | Route / scope                          | Behavior and limits                                                                                                                                                                                                                                                     |
+| ------- | --------- | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ASST-01 | Simulated | `/#/app/kandydaci` (employer)          | Decision-first queue, URL query/status/job/sort, explicit empty recovery and deadline alerts. Only own-company applications. Clock advancement is a visible demo action, not background monitoring.                                                                     |
+| ASST-02 | Simulated | `/#/app/kandydaci/:id` (employer)      | Candidate reply, approved context snapshot, uncertainty and human resolution in existing record. Return preserves queue filters. Reply waits for candidate; permitted invitation records simulated scheduling, never an actual conversation or competency verification. |
+| ASST-03 | Simulated | `/#/app/oferty/:id` (own employer job) | Explicit approval of versioned rules and optional idempotent synthetic contact setup. No AI assessment, sending, real scheduling or automatic rejection. Existing contacts retain approved context on rule edits.                                                       |
+| ASST-04 | Available | Browser-local state                    | Optional/defaulted assistant arrays read old v1 saves, participate in import/export/reset validation, enforce owning employer operations. Terminal application stages close active assistant blocks; original application snapshots remain unchanged.                   |
+
+Source: `assistant.tsx`, `assistant-model.ts`, `model.ts`; checks: `assistant-model.test.ts`, `tests/e2e/assistant.spec.ts`. Executed verification is recorded in `docs/tasks/recruiting-assistant.md`; source references alone are not proof of test execution or human validation.
+
+ASST-02 clarification: the visible decision panel shows the approved criterion, original submitted answer, candidate clarification and explicit missing information. Prepared explanations are labelled and do not imply dynamic AI evaluation of edited rules. Older demo saves render the clarified uncertainty without rewriting application snapshots.
+
+ASST-02 context refinement: the case follows task/rules → question → candidate reply → reason for escalation → human action. Old saves retain the recorded question scope rather than inventing a verbatim message. New opt-in demo records contain explicit prepared questions.
+
+ASST-02 follow-up: explicit assistant question/candidate reply labels; older scope cases can prepare a proposed decision/reason/result question for the next contact without changing the recorded exchange. It is sent only in the existing simulated approval flow.
